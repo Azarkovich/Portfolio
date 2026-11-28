@@ -155,8 +155,8 @@ function t(key) {
 function applyTranslations() {
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        const val = t(key);
-        if (val) el.innerHTML = val;
+        const val = I18N[getLang()][key] ?? I18N['en'][key];
+        if (val) el.innerHTML = val; // missing key: keep the HTML fallback text
     });
 
     const btn = document.getElementById('lang-toggle');

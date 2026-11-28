@@ -168,6 +168,10 @@ a:hover {
     gap: 30px; 
 }
 
+.projects-grid--featured {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+}
+
 .card {
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
