@@ -5,11 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Write-Up Viewer | Xavier TOKO-PROUST</title>
 
-    <meta http-equiv="X-Frame-Options" content="DENY">
+    <!-- SECURITY LAYER -->
+    <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self';
+             script-src 'self' https://gc.zgo.at;
+             style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+             font-src https://fonts.gstatic.com;
+             img-src 'self';
+             connect-src 'self' https://azarkovich.goatcounter.com;
+             object-src 'none';
+             base-uri 'self';
+             form-action 'self';
+             upgrade-insecure-requests;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/vendor/prism-tomorrow-1.29.0.min.css">
 
     <style>
         #markdown-content {
@@ -147,6 +159,10 @@
             cursor: not-allowed;
         }
 
+        .viewer-error {
+            color: #ff5555;
+        }
+
         #fr-pending {
             max-width: 800px;
             margin: 0 auto 16px auto;
@@ -179,8 +195,8 @@
         <div id="loading" style="text-align: center;">[ Fetching data stream... ]</div>
 
         <div id="lang-bar">
-            <button id="btn-en" class="lang-btn active" onclick="switchLang('en')">🇬🇧 EN</button>
-            <button id="btn-fr" class="lang-btn"        onclick="switchLang('fr')">🇫🇷 FR</button>
+            <button id="btn-en" class="lang-btn active">🇬🇧 EN</button>
+            <button id="btn-fr" class="lang-btn">🇫🇷 FR</button>
         </div>
 
         <div id="fr-pending">
@@ -194,120 +210,11 @@
         </div>
     </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="assets/vendor/marked-18.3.0.umd.js"></script>
+    <script src="assets/vendor/purify-3.5.0.min.js"></script>
+    <script src="assets/vendor/prism-1.29.0.min.js"></script>
     <script src="i18n.js"></script>
-
-    <script>
-        const urlParams  = new URLSearchParams(window.location.search);
-        const fileName   = urlParams.get('file');
-        const fileNameFr = fileName ? fileName.replace(/\.md$/, '.fr.md') : null;
-
-        const contentDiv  = document.getElementById('markdown-content');
-        const loadingDiv  = document.getElementById('loading');
-        const langBar     = document.getElementById('lang-bar');
-        const pendingNote = document.getElementById('fr-pending');
-        const btnEn       = document.getElementById('btn-en');
-        const btnFr       = document.getElementById('btn-fr');
-
-        // Cached content: null = not fetched, false = 404, string = content
-        let enContent = null;
-        let frContent = null;
-        let frFetched = false;
-
-        // ── Build image base path ─────────────────────────────────────────
-        function basePath(file) {
-            const folder = file.substring(0, file.lastIndexOf('/'));
-            return folder ? 'assets/writeups/' + folder + '/' : 'assets/writeups/';
-        }
-
-        // ── Render markdown ───────────────────────────────────────────────
-        function render(md, file) {
-            const base  = basePath(file);
-            const fixed = md.replace(/!\[([^\]]*)\]\((?!http)(.*?)\)/g, '![$1](' + base + '$2)');
-            contentDiv.innerHTML = marked.parse(fixed);
-            Prism.highlightAll();
-        }
-
-        // ── Switch language ───────────────────────────────────────────────
-        function switchLang(lang) {
-            pendingNote.style.display = 'none';
-
-            if (lang === 'en') {
-                render(enContent, fileName);
-                btnEn.classList.add('active');
-                btnFr.classList.remove('active');
-                return;
-            }
-
-            // FR — lazy fetch on first click
-            if (!frFetched) {
-                btnFr.disabled    = true;
-                btnFr.textContent = '⏳';
-
-                fetch('assets/writeups/' + fileNameFr)
-                    .then(function(res) {
-                        frFetched = true;
-                        if (!res.ok) throw new Error('not found');
-                        return res.text();
-                    })
-                    .then(function(md) {
-                        frContent = md;
-                        btnFr.disabled    = false;
-                        btnFr.textContent = '🇫🇷 FR';
-                        render(frContent, fileNameFr);
-                        btnFr.classList.add('active');
-                        btnEn.classList.remove('active');
-                    })
-                    .catch(function() {
-                        frFetched         = true;
-                        btnFr.disabled    = true;
-                        btnFr.textContent = '🇫🇷 FR';
-                        btnFr.title       = 'Version française non disponible';
-                        pendingNote.style.display = 'block';
-                    });
-                return;
-            }
-
-            if (!frContent) {
-                pendingNote.style.display = 'block';
-                return;
-            }
-
-            render(frContent, fileNameFr);
-            btnFr.classList.add('active');
-            btnEn.classList.remove('active');
-        }
-
-        // ── Main load — identical to the original's proven pattern ────────
-        if (!fileName) {
-            loadingDiv.innerHTML = "<span style='color:red'>[ERROR] No file specified.</span>";
-        } else {
-            fetch('assets/writeups/' + fileName)
-                .then(function(response) {
-                    if (!response.ok) throw new Error('File not found');
-                    return response.text();
-                })
-                .then(function(markdown) {
-                    enContent = markdown;
-                    render(enContent, fileName);
-                    loadingDiv.style.display = 'none';
-                    langBar.style.display    = 'flex';
-
-                    // If user is in FR mode, trigger FR load automatically
-                    if (typeof getLang === 'function' && getLang() === 'fr') {
-                        switchLang('fr');
-                    }
-                })
-                .catch(function(error) {
-                    loadingDiv.innerHTML = "<span style='color:red'>[ERROR] 404 — " + fileName + "</span>";
-                    console.error(error);
-                });
-        }
-    </script>
+    <script src="assets/js/viewer.js"></script>
 
     <script data-goatcounter="https://azarkovich.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
