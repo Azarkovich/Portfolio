@@ -139,6 +139,19 @@ const projectsData = [
 // WRITEUPS 
 const writeupsData = [
     {
+        title: "DVWA Security Audit Report",
+        date: "2026-11-28",
+        team: "red",
+        teamLabel:    "[ Web Audit ]",
+        teamLabel_fr: "[ Audit Web ]",
+        tags: ["Audit", "CVSS 3.1", "DVWA"],
+        description:    "My DVWA SQLi and XSS work turned into a professional audit report. Five findings, each with a justified CVSS 3.1 vector, proof, impact, code-level remediation and a prioritized remediation roadmap.",
+        description_fr: "Mes travaux SQLi et XSS sur DVWA transformés en rapport d'audit professionnel. Cinq failles, chacune avec un vecteur CVSS 3.1 justifié, une preuve, un impact, une correction au niveau du code et un plan de remédiation priorisé.",
+        link: "viewer.html?file=dvwa-audit/dvwa-audit-report.md",
+        linkText:    "Read Report ->",
+        linkText_fr: "Lire le Rapport ->"
+    },
+    {
         title: "THM: IronShade CTF",
         date: "2026-05-02",
         team: "blue",
