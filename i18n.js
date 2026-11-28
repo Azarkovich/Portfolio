@@ -97,7 +97,7 @@ const I18N = {
         'card.madbarber.desc':  'Application de réservation en production pour un vrai client. Modèle de menace, Argon2id, JWT, limitation de débit, en-têtes de sécurité HTTP, CORS strict, journal d\'audit et 35 tests automatisés, dont une suite dédiée à la sécurité.',
         'card.owasp.desc':      'Correction de la logique de détection XSS d\'un lab OWASP Security Shepherd qui rejetait des payloads valides comme window.alert(). Cause racine identifiée dans FindXSS.java, correctif testé en local, pull request fusionnée par un mainteneur OWASP.',
         'btn.read_report':      'Lire le Rapport',
-        'btn.view_audit':       'Voir l\'Audit ->',
+        'btn.view_audit':       'Voir l\'Audit',
         'btn.view_pr':          'Voir la Pull Request',
         'pk.pipeline.p':        'Chaque push, pull request et exécution hebdomadaire passe par un pipeline de sécurité GitHub Actions. Les résultats sont envoyés au format SARIF dans le code scanning GitHub, et l\'audit complet avant/après est documenté dans le dépôt.',
         'pk.pipeline.result':   'Résultat de l\'audit : 1 finding Bandit (B306, CWE-377) et 10 vulnérabilités de dépendances (cryptography, cbor2) ramenés à zéro, avec une analyse d\'atteignabilité pour chaque CVE.',
