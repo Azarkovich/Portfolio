@@ -77,9 +77,9 @@ No secrets in source code. All credentials live in environment variables. `.env`
 Every sensitive action is written to `audit.log` with timestamp, action type, and source IP:
 
 ```
-2026-07-03 10:24:01 | LOGIN_OK | username=djimmy | ip=82.x.x.x
-2026-07-03 10:31:44 | LOGIN_FAILED | username=djimmy | ip=91.x.x.x
-2026-07-03 10:31:45 | LOGIN_FAILED | username=djimmy | ip=91.x.x.x
+2026-07-03 10:24:01 | LOGIN_OK | username=[redacted] | ip=82.x.x.x
+2026-07-03 10:31:44 | LOGIN_FAILED | username=[redacted] | ip=91.x.x.x
+2026-07-03 10:31:45 | LOGIN_FAILED | username=[redacted] | ip=91.x.x.x
 ```
 
 Three consecutive failures from the same IP in two seconds is visible at a glance.

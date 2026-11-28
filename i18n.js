@@ -24,6 +24,16 @@ const I18N = {
         'card.purplekey.desc':  'Local password manager encrypted with AES-256-GCM. Built with a zero-knowledge architecture and a custom PySide6 interface.',
         'card.xss.desc':        'Deep dive into Cross-Site Scripting mechanics. Analyzed injection vectors, exploitation scenarios, and implemented secure coding mitigations.',
         'card.nmap.desc':       'Investigated suspicious network traffic to detect unauthorized Nmap scanning. Analyzed logs to identify stealth scan signatures (SYN, UDP) and documented IOCs.',
+        'card.audit.desc':      'Professional grey-box audit report: five findings (SQLi, stored and reflected XSS, session cookie, error disclosure), each with a justified CVSS 3.1 vector, CWE, proof, impact and code-level fix, plus a remediation roadmap prioritised by business context.',
+        'card.devsecops.desc':  'CI security pipeline running Bandit and Semgrep (SAST) and pip-audit (SCA) on every push, pull request and weekly, with SARIF results in GitHub code scanning. Before/after audit: 1 code finding and 10 dependency advisories remediated to zero, with CVE reachability analysis.',
+        'card.madbarber.desc':  'Booking app in production for a real client. Threat model, Argon2id, JWT, rate limiting, HTTP security headers, strict CORS, audit logging and 35 automated tests, including a dedicated security test suite.',
+        'card.owasp.desc':      'Fixed the XSS detection logic of an OWASP Security Shepherd lab that rejected valid qualified payloads such as window.alert(). Root cause traced to FindXSS.java, fix tested locally, pull request merged by an OWASP maintainer.',
+        'btn.read_report':      'Read Report ->',
+        'btn.view_audit':       'View Audit ->',
+        'btn.view_pr':          'View Pull Request ->',
+        'pk.pipeline.p':        'Every push, pull request and weekly run goes through a GitHub Actions security pipeline. Results are uploaded as SARIF to GitHub code scanning, and the full before/after audit is documented in the repository.',
+        'pk.pipeline.result':   'Audit result: 1 Bandit finding (B306, CWE-377) and 10 dependency advisories (cryptography, cbor2) remediated to zero, with a reachability analysis for each CVE.',
+        'btn.read_audit':       '[ Read the Audit ]',
 
         // Archive pages
         'archive.projects.title':   '[ ~/archive/projects ]',
@@ -82,6 +92,16 @@ const I18N = {
         'card.purplekey.desc':  'Gestionnaire de mots de passe local chiffré avec AES-256-GCM. Conçu avec une architecture zéro-connaissance et une interface PySide6.',
         'card.xss.desc':        'Plongée dans les mécanismes du Cross-Site Scripting. Analyse des vecteurs d\'injection, des scénarios d\'exploitation, et implémentation de contre-mesures.',
         'card.nmap.desc':       'Investigation du trafic réseau suspect pour détecter un scan Nmap non autorisé. Analyse des logs pour identifier les signatures furtives (SYN, UDP) et documentation des IOCs.',
+        'card.audit.desc':      'Rapport d\'audit professionnel en boîte grise : cinq failles (SQLi, XSS stockée et réfléchie, cookie de session, divulgation d\'erreurs), chacune avec un vecteur CVSS 3.1 justifié, CWE, preuve, impact et correction dans le code, plus un plan de remédiation priorisé selon le contexte métier.',
+        'card.devsecops.desc':  'Pipeline de sécurité CI : Bandit et Semgrep (SAST) et pip-audit (SCA) à chaque push, pull request et chaque semaine, avec résultats SARIF dans le code scanning GitHub. Audit avant/après : 1 faille de code et 10 vulnérabilités de dépendances ramenées à zéro, avec analyse d\'atteignabilité des CVE.',
+        'card.madbarber.desc':  'Application de réservation en production pour un vrai client. Modèle de menace, Argon2id, JWT, limitation de débit, en-têtes de sécurité HTTP, CORS strict, journal d\'audit et 35 tests automatisés, dont une suite dédiée à la sécurité.',
+        'card.owasp.desc':      'Correction de la logique de détection XSS d\'un lab OWASP Security Shepherd qui rejetait des payloads valides comme window.alert(). Cause racine identifiée dans FindXSS.java, correctif testé en local, pull request fusionnée par un mainteneur OWASP.',
+        'btn.read_report':      'Lire le Rapport ->',
+        'btn.view_audit':       'Voir l\'Audit ->',
+        'btn.view_pr':          'Voir la Pull Request ->',
+        'pk.pipeline.p':        'Chaque push, pull request et exécution hebdomadaire passe par un pipeline de sécurité GitHub Actions. Les résultats sont envoyés au format SARIF dans le code scanning GitHub, et l\'audit complet avant/après est documenté dans le dépôt.',
+        'pk.pipeline.result':   'Résultat de l\'audit : 1 finding Bandit (B306, CWE-377) et 10 vulnérabilités de dépendances (cryptography, cbor2) ramenés à zéro, avec une analyse d\'atteignabilité pour chaque CVE.',
+        'btn.read_audit':       '[ Lire l\'Audit ]',
 
         // Archive pages
         'archive.projects.title':   '[ ~/archive/projets ]',

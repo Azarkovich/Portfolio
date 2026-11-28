@@ -7,8 +7,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!textElement) return;
  
     const texts = {
-        en: "CS Student | Offensive & Defensive Cybersecurity Enthusiast",
-        fr: "Étudiant en Informatique | Passionné de Cybersécurité Offensive & Défensive"
+        en: "Application Security | Secure Development | CS Graduate 2027",
+        fr: "Sécurité Applicative | Développement Sécurisé | Diplômé en Informatique 2027"
     };
  
     let typingTimer = null;
@@ -43,10 +43,24 @@ document.addEventListener("DOMContentLoaded", function () {
 // PROJECTS
 const projectsData = [
     {
+        title: "PurpleKEY — Security Pipeline",
+        date: "2026-11-28",
+        team: "blue",
+        teamLabel:    "[ DevSecOps ]",
+        teamLabel_fr: "[ DevSecOps ]",
+        tags: ["GitHub Actions", "SAST", "SCA", "SARIF"],
+        description:    "CI security pipeline running Bandit and Semgrep (SAST) and pip-audit (SCA) on every push, pull request and weekly, with SARIF results in GitHub code scanning. Before/after audit: 1 code finding and 10 dependency advisories remediated to zero, with CVE reachability analysis.",
+        description_fr: "Pipeline de sécurité CI : Bandit et Semgrep (SAST) et pip-audit (SCA) à chaque push, pull request et chaque semaine, avec résultats SARIF dans le code scanning GitHub. Audit avant/après : 1 faille de code et 10 vulnérabilités de dépendances ramenées à zéro, avec analyse d'atteignabilité des CVE.",
+        link: "https://github.com/Azarkovich/PurpleKEY/tree/master/audit",
+        linkText:    "View Audit ->",
+        linkText_fr: "Voir l'Audit ->"
+    },
+    {
         title: "Mad Barber - Secure API",
         date: "2026-07-20", 
         team: "blue",
-        teamLabel: "[ AppSec / Web ]",
+        teamLabel:    "[ AppSec / Web ]",
+        teamLabel_fr: "[ AppSec / Web ]",
         tags: ["FastAPI", "Python", "JWT", "AppSec"],
         description: "Secure appointment scheduling app built for an independent barber. Features Argon2id, JWT auth, strict rate limiting, and HTTP security headers.",
         description_fr: "Application de réservation sécurisée. Intègre un hachage Argon2id, authentification JWT, limitation de requêtes (rate limiting) et en-têtes de sécurité HTTP.",
@@ -69,14 +83,14 @@ const projectsData = [
         linkText_fr: "Télécharger & Détails ->"
     },
     {
-        title: "OWASP Security Shepherd — Bug Fix",
+        title: "OWASP Security Shepherd — PR #794",
         date: "2026-04-02",
         team: "blue",
         teamLabel:    "[ Open Source / AppSec ]",
         teamLabel_fr: "[ Open Source / AppSec ]",
-        tags: ["Java", "Security Tool", "Bug Fix", "OWASP"],
-        description:    "Contributed to the official OWASP Security Shepherd repository. Identified and resolved a technical bug, enhancing the platform's stability. Pull Request #794 was successfully merged.",
-        description_fr: "Contribution au dépôt officiel OWASP Security Shepherd. Identification et résolution d'un bug technique améliorant la stabilité de la plateforme. Pull Request #794 fusionnée avec succès.",
+        tags: ["Java", "XSS", "OWASP", "Merged"],
+        description:    "Fixed the XSS detection logic of an OWASP Security Shepherd lab that rejected valid qualified payloads such as window.alert(). Root cause traced to FindXSS.java, fix tested locally, pull request #794 merged by an OWASP maintainer.",
+        description_fr: "Correction de la logique de détection XSS d'un lab OWASP Security Shepherd qui rejetait des payloads valides comme window.alert(). Cause racine identifiée dans FindXSS.java, correctif testé en local, pull request #794 fusionnée par un mainteneur OWASP.",
         link: "https://github.com/OWASP/SecurityShepherd/pull/794",
         linkText:    "View Pull Request ->",
         linkText_fr: "Voir la Pull Request ->"

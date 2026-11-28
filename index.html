@@ -19,8 +19,6 @@
              upgrade-insecure-requests;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -56,10 +54,12 @@
             </div>
             
             <div class="terminal-body">
-                <p><span class="cmd">> LANGUAGES :</span> Python, Bash, C, JavaScript, SQL</p>
-                <p><span class="cmd">> TOOLS   :</span> Nmap, Burp Suite, Splunk, Wireshark, Sigma</p>
-                <p><span class="cmd">> FRAMEWORK   :</span> MITRE ATT&CK</p>
-                <p><span class="cmd">> SYSTEMS      :</span> Linux (Ubuntu/Debian), Windows, MacOS</p>
+                <p><span class="cmd">> APPSEC     :</span> OWASP Top 10, Burp Suite, CVSS 3.1, CWE, Threat Modelling, Secure Code Review</p>
+                <p><span class="cmd">> DEVSECOPS  :</span> GitHub Actions, Semgrep, Bandit, pip-audit (SCA), SARIF, Docker</p>
+                <p><span class="cmd">> LANGUAGES  :</span> Python, Bash, C/C++, JavaScript, SQL</p>
+                <p><span class="cmd">> BACKEND    :</span> FastAPI, Flask, PostgreSQL, JWT, Argon2id</p>
+                <p><span class="cmd">> BLUE TEAM  :</span> Splunk (SPL), Sigma, Wireshark, MITRE ATT&CK</p>
+                <p><span class="cmd">> SYSTEMS    :</span> Linux (Ubuntu/Debian), Windows, macOS</p>
             </div>
         </div>
     </section>
@@ -68,47 +68,65 @@
         <h2 class="section-title" data-i18n="section.projects">[ ./Projects_&_Writeups ]</h2>
         
         <div class="projects-grid">
- 
-            <article class="card">
-                <div class="team-badge team-blue">
-                    <span class="circle blue"></span> [ Project ]
-                </div>
-                <h3>PurpleKEY</h3>
-                <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Argon2id</span>
-                    <span class="tag">Crypto (AES-GCM)</span>
-                </div>
-                <p data-i18n="card.purplekey.desc">Local password manager encrypted with AES-256-GCM. Built with a zero-knowledge architecture and a custom PySide6 interface.</p>
-                <a href="purplekey.html" class="btn-link" data-i18n="btn.download">Download & Details -></a>
-            </article>
- 
+
             <article class="card">
                 <div class="team-badge team-red">
-                    <span class="circle red"></span> [ Red Team ]
+                    <span class="circle red"></span> [ Web Audit ]
                 </div>
-                <h3>XSS Vulnerability</h3>
+                <h3>DVWA Security Audit Report</h3>
                 <div class="tags">
-                    <span class="tag">DVWA</span>
-                    <span class="tag">Web</span>
-                    <span class="tag">XSS</span>
+                    <span class="tag">CVSS 3.1</span>
+                    <span class="tag">CWE</span>
+                    <span class="tag">OWASP Top 10</span>
+                    <span class="tag">Remediation</span>
                 </div>
-                <p data-i18n="card.xss.desc">Deep dive into Cross-Site Scripting mechanics. Analyzed injection vectors, exploitation scenarios, and implemented secure coding mitigations.</p>
-                <a href="viewer.html?file=xss-dvwa.md" class="btn-link" data-i18n="btn.read_writeup">Read Write-up -></a>
+                <p data-i18n="card.audit.desc">Professional grey-box audit report: five findings (SQLi, stored and reflected XSS, session cookie, error disclosure), each with a justified CVSS 3.1 vector, CWE, proof, impact and code-level fix, plus a remediation roadmap prioritised by business context.</p>
+                <a href="viewer.html?file=dvwa-audit/dvwa-audit-report.md" class="btn-link" data-i18n="btn.read_report">Read Report -></a>
             </article>
- 
+
             <article class="card">
                 <div class="team-badge team-blue">
-                    <span class="circle blue"></span> [ Blue Team ]
+                    <span class="circle blue"></span> [ DevSecOps ]
                 </div>
-                <h3>Alert Triage — Nmap Scan Detection</h3>
+                <h3>PurpleKEY — Security Pipeline</h3>
                 <div class="tags">
-                    <span class="tag">SOC </span>
-                    <span class="tag">Network Analysis</span>
-                    <span class="tag">Splunk</span>
+                    <span class="tag">GitHub Actions</span>
+                    <span class="tag">SAST</span>
+                    <span class="tag">SCA</span>
+                    <span class="tag">SARIF</span>
                 </div>
-                <p data-i18n="card.nmap.desc">Investigated suspicious network traffic to detect and triage unauthorized Nmap scanning activity. Analyzed logs data to identify stealth scan signatures (SYN, UDP) and documented IOCs for defensive rule creation.</p>
-                <a href="viewer.html?file=blue-team/alert-triage-nmap.md" class="btn-link" data-i18n="btn.read_writeup">Read Write-up -></a>
+                <p data-i18n="card.devsecops.desc">CI security pipeline running Bandit and Semgrep (SAST) and pip-audit (SCA) on every push, pull request and weekly, with SARIF results in GitHub code scanning. Before/after audit: 1 code finding and 10 dependency advisories remediated to zero, with CVE reachability analysis.</p>
+                <a href="https://github.com/Azarkovich/PurpleKEY/tree/master/audit" class="btn-link" target="_blank" data-i18n="btn.view_audit">View Audit -></a>
+            </article>
+
+            <article class="card">
+                <div class="team-badge team-blue">
+                    <span class="circle blue"></span> [ AppSec / Web ]
+                </div>
+                <h3>Mad Barber — Secure API</h3>
+                <div class="tags">
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">Threat Model</span>
+                    <span class="tag">JWT</span>
+                    <span class="tag">pytest</span>
+                </div>
+                <p data-i18n="card.madbarber.desc">Booking app in production for a real client. Threat model, Argon2id, JWT, rate limiting, HTTP security headers, strict CORS, audit logging and 35 automated tests, including a dedicated security test suite.</p>
+                <a href="viewer.html?file=mad-barber.md" class="btn-link" data-i18n="btn.read_writeup">Read Write-up -></a>
+            </article>
+
+            <article class="card">
+                <div class="team-badge team-blue">
+                    <span class="circle blue"></span> [ Open Source / AppSec ]
+                </div>
+                <h3>OWASP Security Shepherd — PR #794</h3>
+                <div class="tags">
+                    <span class="tag">Java</span>
+                    <span class="tag">XSS</span>
+                    <span class="tag">OWASP</span>
+                    <span class="tag">Merged</span>
+                </div>
+                <p data-i18n="card.owasp.desc">Fixed the XSS detection logic of an OWASP Security Shepherd lab that rejected valid qualified payloads such as window.alert(). Root cause traced to FindXSS.java, fix tested locally, pull request merged by an OWASP maintainer.</p>
+                <a href="https://github.com/OWASP/SecurityShepherd/pull/794" class="btn-link" target="_blank" data-i18n="btn.view_pr">View Pull Request -></a>
             </article>
         </div>
  

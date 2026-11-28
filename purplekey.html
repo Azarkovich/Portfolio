@@ -203,6 +203,25 @@
             </div>
         </div>
 
+        <!-- Security Pipeline (DevSecOps) -->
+        <div class="pk-card" style="margin-top: 25px;">
+            <h3>./Security_Pipeline</h3>
+            <p style="color: var(--pk-text-sec); font-size: 0.95rem; line-height: 1.6;" data-i18n="pk.pipeline.p">
+                Every push, pull request and weekly run goes through a GitHub Actions security pipeline. Results are uploaded as SARIF to GitHub code scanning, and the full before/after audit is documented in the repository.
+            </p>
+            <ul class="pk-list" style="margin-top: 10px;">
+                <li>SAST: Bandit + Semgrep (p/python, p/secrets)</li>
+                <li>SCA: pip-audit (requirements.txt)</li>
+                <li>Reporting: SARIF → GitHub Code Scanning</li>
+            </ul>
+            <p style="color: var(--pk-text-pri); font-size: 0.95rem; line-height: 1.6; margin-top: 10px;" data-i18n="pk.pipeline.result">
+                Audit result: 1 Bandit finding (B306, CWE-377) and 10 dependency advisories (cryptography, cbor2) remediated to zero, with a reachability analysis for each CVE.
+            </p>
+            <div style="text-align: center; margin-top: 10px;">
+                <a href="https://github.com/Azarkovich/PurpleKEY/tree/master/audit" target="_blank" class="pk-btn" data-i18n="btn.read_audit">[ Read the Audit ]</a>
+            </div>
+        </div>
+
         <!-- Installation Notes -->
         <div class="pk-card" style="margin-top: 25px;">
             <h3>./Installation_Notes</h3>
