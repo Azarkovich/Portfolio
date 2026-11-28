@@ -52,8 +52,8 @@ const projectsData = [
         description:    "CI security pipeline running Bandit and Semgrep (SAST) and pip-audit (SCA) on every push, pull request and weekly, with SARIF results in GitHub code scanning. Before/after audit: 1 code finding and 10 dependency advisories remediated to zero, with CVE reachability analysis.",
         description_fr: "Pipeline de sécurité CI : Bandit et Semgrep (SAST) et pip-audit (SCA) à chaque push, pull request et chaque semaine, avec résultats SARIF dans le code scanning GitHub. Audit avant/après : 1 faille de code et 10 vulnérabilités de dépendances ramenées à zéro, avec analyse d'atteignabilité des CVE.",
         link: "https://github.com/Azarkovich/PurpleKEY/tree/master/audit",
-        linkText:    "View Audit ->",
-        linkText_fr: "Voir l'Audit ->"
+        linkText:    "View Audit",
+        linkText_fr: "Voir l'Audit"
     },
     {
         title: "Mad Barber - Secure API",
@@ -79,8 +79,8 @@ const projectsData = [
         description:    "Local password manager encrypted with AES-256-GCM. Built with a zero-knowledge architecture and Argon2id key derivation.",
         description_fr: "Gestionnaire de mots de passe local chiffré avec AES-256-GCM. Conçu avec une architecture zéro-connaissance et une dérivation de clé Argon2id.",
         link: "purplekey.html",
-        linkText:    "Download & Details ->",
-        linkText_fr: "Télécharger & Détails ->"
+        linkText:    "Download & Details",
+        linkText_fr: "Télécharger & Détails"
     },
     {
         title: "OWASP Security Shepherd — PR #794",
@@ -92,8 +92,8 @@ const projectsData = [
         description:    "Fixed the XSS detection logic of an OWASP Security Shepherd lab that rejected valid qualified payloads such as window.alert(). Root cause traced to FindXSS.java, fix tested locally, pull request #794 merged by an OWASP maintainer.",
         description_fr: "Correction de la logique de détection XSS d'un lab OWASP Security Shepherd qui rejetait des payloads valides comme window.alert(). Cause racine identifiée dans FindXSS.java, correctif testé en local, pull request #794 fusionnée par un mainteneur OWASP.",
         link: "https://github.com/OWASP/SecurityShepherd/pull/794",
-        linkText:    "View Pull Request ->",
-        linkText_fr: "Voir la Pull Request ->"
+        linkText:    "View Pull Request",
+        linkText_fr: "Voir la Pull Request"
     },
     {
         title: "Secure Shared Fund App",
@@ -105,8 +105,8 @@ const projectsData = [
         description:    "Client-server application for secure shared funds management. Implemented Shamir's Secret Sharing (k/n) for collective transaction authorization, AES-GCM encryption, and anti-replay mechanisms.",
         description_fr: "Application client-serveur pour la gestion sécurisée d'une cagnotte partagée. Implémentation du partage de secret de Shamir (k/n) pour l'autorisation collective des transactions, chiffrement AES-GCM et mécanismes anti-rejeu.",
         link: "https://code.up8.edu/xtokoproust/gestion-cagnotte-commune-securisee",
-        linkText:    "View Repository ->",
-        linkText_fr: "Voir le Dépôt ->"
+        linkText:    "View Repository",
+        linkText_fr: "Voir le Dépôt"
     },
     {
         title: "CyberSecurity Home Lab",
@@ -118,8 +118,8 @@ const projectsData = [
         description:    "Built an isolated testing environment to analyze vulnerabilities (XSS, SQLi, LFI) and automated reconnaissance scanning using custom Bash scripts.",
         description_fr: "Construction d'un environnement de test isolé pour analyser les vulnérabilités (XSS, SQLi, LFI) et automatisation de la reconnaissance via des scripts Bash personnalisés.",
         link: "https://github.com/Azarkovich/CyberSecurity-Labs",
-        linkText:    "View Repository ->",
-        linkText_fr: "Voir le Dépôt ->"
+        linkText:    "View Repository",
+        linkText_fr: "Voir le Dépôt"
     },
     {
         title: "TCP Chat Server",
@@ -131,8 +131,8 @@ const projectsData = [
         description:    "Developed a client-server chat application from scratch using raw TCP sockets and multithreading for concurrent user management.",
         description_fr: "Développement d'une application de tchat client-serveur from scratch avec des sockets TCP bruts et du multithreading pour la gestion concurrente des utilisateurs.",
         link: "https://github.com/Azarkovich/Licence-Informatique/tree/master/Projets/Tchat-VF",
-        linkText:    "View Source ->",
-        linkText_fr: "Voir le Code ->"
+        linkText:    "View Source",
+        linkText_fr: "Voir le Code"
     },
     {
         title: "Ecosystem Simulator",
@@ -144,8 +144,8 @@ const projectsData = [
         description:    "Engineered a complex simulation engine relying on object-oriented principles to manage entity interaction rules and lifecycle algorithms.",
         description_fr: "Développement d'un moteur de simulation complexe basé sur les principes de la POO pour gérer les règles d'interaction entre entités et les algorithmes de cycle de vie.",
         link: "https://github.com/Azarkovich/Licence-Informatique/tree/master/Projets/Ecosystem",
-        linkText:    "View Source ->",
-        linkText_fr: "Voir le Code ->"
+        linkText:    "View Source",
+        linkText_fr: "Voir le Code"
     }
 ];
 
@@ -162,8 +162,8 @@ const writeupsData = [
         description:    "My DVWA SQLi and XSS work turned into a professional audit report. Five findings, each with a justified CVSS 3.1 vector, proof, impact, code-level remediation and a prioritized remediation roadmap.",
         description_fr: "Mes travaux SQLi et XSS sur DVWA transformés en rapport d'audit professionnel. Cinq failles, chacune avec un vecteur CVSS 3.1 justifié, une preuve, un impact, une correction au niveau du code et un plan de remédiation priorisé.",
         link: "viewer.html?file=dvwa-audit/dvwa-audit-report.md",
-        linkText:    "Read Report ->",
-        linkText_fr: "Lire le Rapport ->"
+        linkText:    "Read Report",
+        linkText_fr: "Lire le Rapport"
     },
     {
         title: "THM: IronShade CTF",
@@ -175,8 +175,8 @@ const writeupsData = [
         description:    "Investigation of a compromised Linux machine. Analyzed Nmap results, identified a backdoor user ('mircoservice') hidden in root cronjobs, and parsed auth.log to uncover a malicious package.",
         description_fr: "Investigation d'une machine Linux compromise. Analyse des résultats Nmap, identification d'un utilisateur backdoor ('mircoservice') caché dans les cronjobs root, et parsing de auth.log pour découvrir un paquet malveillant.",
         link: "viewer.html?file=ironshade/ironshade.md",
-        linkText:    "Read Write-up ->",
-        linkText_fr: "Lire le Writeup ->"
+        linkText:    "Read Write-up",
+        linkText_fr: "Lire le Writeup"
     },
     {
         title: "Alert Triage — Nmap Network Scan Detection",
@@ -188,8 +188,8 @@ const writeupsData = [
         description:    "Investigated suspicious network traffic to detect and triage unauthorized Nmap scanning activity. Analyzed logs data to identify stealth scan signatures (SYN, UDP) and documented IOCs for defensive rule creation.",
         description_fr: "Investigation du trafic réseau suspect pour détecter une activité de scan Nmap non autorisée. Analyse des logs pour identifier les signatures de scan furtif (SYN, UDP) et documentation des IOCs pour la création de règles défensives.",
         link: "viewer.html?file=blue-team/alert-triage-nmap.md",
-        linkText:    "Read Write-up ->",
-        linkText_fr: "Lire le Writeup ->"
+        linkText:    "Read Write-up",
+        linkText_fr: "Lire le Writeup"
     },
     {
         title: "THM: Valenfind CTF",
@@ -201,8 +201,8 @@ const writeupsData = [
         description:    "Exploited a Local File Inclusion (LFI) vulnerability discovered through exposed developer comments. Bypassed null-byte restrictions to extract the Flask source code, revealing a hardcoded Admin API key used to dump the SQLite database.",
         description_fr: "Exploitation d'une vulnérabilité LFI découverte via des commentaires développeur exposés. Contournement des restrictions null-byte pour extraire le code source Flask, révélant une clé API Admin codée en dur utilisée pour dumper la base SQLite.",
         link: "viewer.html?file=valenfind/valenfind.md",
-        linkText:    "Read Write-up ->",
-        linkText_fr: "Lire le Writeup ->"
+        linkText:    "Read Write-up",
+        linkText_fr: "Lire le Writeup"
     },
     {
         title: "THM: Biblioteca CTF",
@@ -214,8 +214,8 @@ const writeupsData = [
         description:    "End-to-end compromise of a Linux machine. Exploited an authentication bypass via SQLi, performed lateral movement, and achieved root via Python library hijacking using sudo SETENV.",
         description_fr: "Compromission complète d'une machine Linux. Exploitation d'un bypass d'authentification via SQLi, mouvement latéral, et élévation de privilèges via détournement de bibliothèque Python avec sudo SETENV.",
         link: "viewer.html?file=biblioteca/biblioteca.md",
-        linkText:    "Read Write-up ->",
-        linkText_fr: "Lire le Writeup ->"
+        linkText:    "Read Write-up",
+        linkText_fr: "Lire le Writeup"
     },
     {
         title: "SQL Injection Analysis",
@@ -227,8 +227,8 @@ const writeupsData = [
         description:    "From Error-Based to Blind Exploitation. Analyzed vulnerability root causes and bypassed logic using Boolean, UNION-based, and Time-Based payloads.",
         description_fr: "De l'exploitation Error-Based à la Blind SQLi. Analyse des causes racines de la vulnérabilité et contournement de la logique avec des payloads Boolean, UNION-based et Time-Based.",
         link: "viewer.html?file=SQLinjection-low.md",
-        linkText:    "Read Write-up ->",
-        linkText_fr: "Lire le Writeup ->"
+        linkText:    "Read Write-up",
+        linkText_fr: "Lire le Writeup"
     },
     {
         title: "Cross-Site Scripting Analysis",
@@ -240,8 +240,8 @@ const writeupsData = [
         description:    "From injection to real impact. Explored Reflected, Stored, and DOM vulnerabilities, session exposure, and mitigations like CSP and HttpOnly cookies.",
         description_fr: "De l'injection à l'impact réel. Exploration des vulnérabilités Reflected, Stored et DOM, exposition de session, et contre-mesures comme la CSP et les cookies HttpOnly.",
         link: "viewer.html?file=xss-dvwa.md",
-        linkText:    "Read Write-up ->",
-        linkText_fr: "Lire le Writeup ->"
+        linkText:    "Read Write-up",
+        linkText_fr: "Lire le Writeup"
     }
 ];
 
